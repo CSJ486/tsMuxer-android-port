@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_muxer"
+            android:icon="@drawable/ic_muxer"
+            android:title="@string/nav_muxer" />
+        <item
+            android:id="@+id/nav_tracks"
+            android:icon="@drawable/ic_tracks"
+            android:title="@string/nav_tracks" />
+        <item
+            android:id="@+id/nav_meta"
+            android:icon="@drawable/ic_meta"
+            android:title="@string/nav_meta" />
+        <item
+            android:id="@+id/nav_history"
+            android:icon="@drawable/ic_history"
+            android:title="@string/nav_history" />
+        <item
+            android:id="@+id/nav_logs"
+            android:icon="@drawable/ic_log"
+            android:title="@string/nav_logs" />
+    </group>
+
+    <item android:title="Application">
+        <menu>
+            <item
+                android:id="@+id/nav_settings"
+                android:icon="@drawable/ic_settings"
+                android:title="@string/nav_settings"
+                android:checkable="true" />
+            <item
+                android:id="@+id/nav_about"
+                android:icon="@drawable/ic_about"
+                android:title="@string/nav_about"
+                android:checkable="true" />
+        </menu>
+    </item>
+</menu>

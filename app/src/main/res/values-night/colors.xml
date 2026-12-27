@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Classic Material Design 1 Dark Palette -->
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#283593</color>
+    <color name="colorAccent">#26A69A</color>
+    <color name="colorAccentDark">#00897B</color>
+
+    <!-- Dark Surface & Text Tokens -->
+    <color name="windowBackground">#303030</color>
+    <color name="cardBackground">#424242</color>
+    <color name="drawerBackground">#303030</color>
+    <color name="dividerColor">#1FFFFFFF</color>
+    <color name="textPrimary">#FFFFFFFF</color>
+    <color name="textSecondary">#B3FFFFFF</color>
+    <color name="textOnPrimary">#FFFFFF</color>
+    <color name="textOnAccent">#FFFFFF</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="statusVideo">#64B5F6</color>
+    <color name="statusAudio">#81C784</color>
+    <color name="statusSubtitle">#FFB74D</color>
+    <color name="statusError">#EF5350</color>
+    <color name="statusWarning">#FFB74D</color>
+    <color name="statusSuccess">#81C784</color>
+    <color name="statusInfo">#64B5F6</color>
+    <color name="logBackground">#212121</color>
+    <color name="logTextDefault">#ECEFF1</color>
+    <color name="logTextWarn">#FFE082</color>
+    <color name="logTextError">#EF9A9A</color>
+    <color name="logTextInfo">#90CAF9</color>
+    <color name="drawerSelectedBg">#37474F</color>
+    <color name="rippleOverlay">#33FFFFFF</color>
+</resources>

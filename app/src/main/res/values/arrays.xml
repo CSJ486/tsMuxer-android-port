@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="theme_entries">
+        <item>System Default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+
+    <string-array name="output_format_entries">
+        <item>TS Mux (.ts)</item>
+        <item>M2TS Mux (.m2ts)</item>
+        <item>Blu-ray Folder (BDMV)</item>
+        <item>AVCHD Folder</item>
+        <item>Demux Tracks (Folder)</item>
+    </string-array>
+    <string-array name="output_format_values">
+        <item>TS</item>
+        <item>M2TS</item>
+        <item>BLURAY</item>
+        <item>AVCHD</item>
+        <item>DEMUX</item>
+    </string-array>
+
+    <string-array name="common_lang_entries">
+        <item>und (Undetermined)</item>
+        <item>eng (English)</item>
+        <item>zho (Chinese)</item>
+        <item>nld (Dutch)</item>
+        <item>fin (Finnish)</item>
+        <item>fra (French)</item>
+        <item>deu (German)</item>
+        <item>ind (Indonesian)</item>
+        <item>ita (Italian)</item>
+        <item>jpn (Japanese)</item>
+        <item>kor (Korean)</item>
+        <item>nor (Norwegian)</item>
+        <item>pol (Polish)</item>
+        <item>por (Portuguese)</item>
+        <item>rus (Russian)</item>
+        <item>spa (Spanish)</item>
+        <item>swe (Swedish)</item>
+    </string-array>
+    <string-array name="common_lang_values">
+        <item>und</item>
+        <item>eng</item>
+        <item>zho</item>
+        <item>nld</item>
+        <item>fin</item>
+        <item>fra</item>
+        <item>deu</item>
+        <item>ind</item>
+        <item>ita</item>
+        <item>jpn</item>
+        <item>kor</item>
+        <item>nor</item>
+        <item>pol</item>
+        <item>por</item>
+        <item>rus</item>
+        <item>spa</item>
+        <item>swe</item>
+    </string-array>
+</resources>

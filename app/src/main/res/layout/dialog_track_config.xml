@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_cfg_lang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/label_track_lang"
+                android:inputType="text"
+                android:maxLength="3" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_cfg_delay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_cfg_delay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/label_track_delay"
+                android:inputType="numberSigned" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Video Options -->
+        <LinearLayout
+            android:id="@+id/layout_cfg_video"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_cfg_fps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_track_fps"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_cfg_ar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_track_ar"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_cfg_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_cfg_level"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_h264_level"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <CheckBox
+                android:id="@+id/cb_cfg_insert_sei"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_insert_sei" />
+
+            <CheckBox
+                android:id="@+id/cb_cfg_force_sei"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_force_sei" />
+
+            <CheckBox
+                android:id="@+id/cb_cfg_cont_sps"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_cont_sps" />
+
+            <CheckBox
+                android:id="@+id/cb_cfg_del_pulldown"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_del_pulldown" />
+        </LinearLayout>
+
+        <!-- Audio Options -->
+        <LinearLayout
+            android:id="@+id/layout_cfg_audio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <CheckBox
+                android:id="@+id/cb_cfg_down_dts"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_down_to_dts" />
+
+            <CheckBox
+                android:id="@+id/cb_cfg_down_ac3"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="@string/opt_down_to_ac3" />
+        </LinearLayout>
+
+        <!-- Subtitle Options -->
+        <LinearLayout
+            android:id="@+id/layout_cfg_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_cfg_sub_width"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_video_width"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_cfg_sub_height"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_video_height"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/cb_cfg_secondary"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/opt_secondary" />
+
+        <CheckBox
+            android:id="@+id/cb_cfg_default"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/opt_default_track" />
+
+    </LinearLayout>
+</ScrollView>

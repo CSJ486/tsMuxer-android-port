@@ -1,135 +1,78 @@
-# Android Port is coming soon.....
+# tsMuxer Android
 
-# tsMuxer
+Native Android port of the open-source [tsMuxer](https://github.com/justdan96/tsMuxer) C++ multimedia muxing engine, compiled with the Android NDK and CMake and exposed to Kotlin through JNI (`libtsmuxer_jni.so`).
 
-## Vision
+- **Application ID:** `com.csj486.tsmuxer_androidport`
+- **Version:** `1.0.0` (engine version string: `2.6.16-android`)
+- **UI Design:** Classic Material Design 1 (`Theme.AppCompat.DayNight.NoActionBar`, XML Views, Toolbar, DrawerLayout, CardView, RecyclerView, AlertDialog, ProgressBar, Snackbar)
+- **Offline:** No `INTERNET` permission, no cloud services, no analytics, no ads
+- **License:** Apache License 2.0 (see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
 
-This project is for tsMuxer - a transport stream muxer for remuxing/muxing elementary streams. This is very useful for transcoding and this project is used in other products such as Universal Media Server.
+## SDK & ABI Configuration
 
-EVO/VOB/MPG, MKV/MKA, MP4/MOV, TS, M2TS to TS to M2TS.
+| Setting | Value |
+| --- | --- |
+| `minSdk` | `23` (Android 6.0) |
+| `targetSdk` | `26` (Android 8.0) |
+| `compileSdk` | `29` (Android 10) |
+| NDK | `25.2.9519653` |
+| CMake | `3.22.1` |
+| ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
+| STL | `c++_shared` |
 
-Supported video codecs H.264/AVC, H.265/HEVC, H.266/VVC (Alpha release), VC-1, MPEG2. 
-Supported audio codecs AAC, AC3 / E-AC3(DD+), DTS/ DTS-HD - please note TrueHD must have the AC3 core intact.
+## Architecture
 
-Some of the major features include:
+- **`app/src/main/cpp/tsmuxer/`** — Real upstream `libmediation` and `tsMuxer` C++ source files (excluding the desktop CLI `main.cpp` and Qt GUI).
+- **`app/src/main/cpp/jni/`** — C++ JNI bridge (`android_engine_bridge.h`, `native-lib.cpp`) wrapping `METADemuxer`, `MPLSParser`, `MuxerManager`, `TSMuxerFactory`, `SingleFileMuxerFactory`, and `BlurayHelper`.
+- **`app/src/main/java/com/example/tsmuxerandroid/`** — Kotlin application using AndroidX ViewModel/LiveData, Coroutines, foreground service (`MuxingForegroundService`), Storage Access Framework bridge (`SafStorageBridge`), `MetaGenerator`, repositories, and Classic Material 1 Fragments/Adapters.
 
-* Ability to set muxing fps manually and automatically
-* Ability to change level for H.264 streams
-* Ability to shift a sound tracks
-* Ability to extract DTS core from DTS-HD
-* Ability to join files
-* Output/Author to compliant Blu-ray Disc or AVCHD
-* Blu-ray 3D support
+### Zero-Copy SAF Bridge (`androidfd://`)
 
-## Ethics
+To avoid copying multi-gigabyte media files into app storage and to stay within Android Storage Access Framework permissions (no broad storage permissions), file descriptors opened via `ContentResolver` are passed to the native engine using virtual `androidfd://<fd>/<display_filename>` paths. This preserves original filenames and extensions for upstream demuxer checks while reading/writing directly with 64-bit POSIX APIs (`lseek64`, `fstat64`, `ftruncate64`, `O_LARGEFILE`).
 
-This project operates under the W3C's
-[Code of Ethics and Professional Conduct](https://www.w3.org/Consortium/cepc):
+### Memory & Cancellation Adaptations
 
-> W3C is a growing and global community where participants choose to work
-> together, and in that process experience differences in language, location,
-> nationality, and experience. In such a diverse environment, misunderstandings
-> and disagreements happen, which in most cases can be resolved informally. In
-> rare cases, however, behavior can intimidate, harass, or otherwise disrupt one
-> or more people in the community, which W3C will not tolerate.
->
-> A Code of Ethics and Professional Conduct is useful to define accepted and
-> acceptable behaviors and to promote high standards of professional
-> practice. It also provides a benchmark for self evaluation and acts as a
-> vehicle for better identity of the organization.
+- `DETECT_STREAM_BUFFER_SIZE` capped to `16 MB` and `WRITE_QUEUE_MAX_SIZE` capped to `32 MB` under `TSMUXER_ANDROID` for mobile RAM limits.
+- Real byte-based progress reporting (`currentProcessedSize / m_totalSize`) forwarded from `metaDemuxer.cpp` to Kotlin via JNI.
+- Atomic cancellation polled inside `muxerManager.cpp` with clean muxer shutdown and async write error propagation.
+- See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the complete list of targeted Android patches to upstream source files.
 
-We hope that our community group act according to these guidelines, and that
-participants hold each other to these high standards. If you have any questions
-or are worried that the code isn't being followed, please contact the owner of the repository.
+## Known Limitations
 
+- **SRT Text-to-PGS Rendering (FreeType2):** FreeType2 is not provided by the Android NDK sysroot and is not linked in this build (`TSMUXER_WITH_FREETYPE=OFF`). `nativeSupportsSrtRendering()` returns `false`, and both the UI validator and native engine reject SRT rendering with an explicit error message. Native PGS subtitles are supported without FreeType2.
+- **MPLS Playlist Inspection:** Parsing Blu-ray `.mpls` playlists requires a real local filesystem directory structure rather than an isolated SAF file descriptor.
 
-## Language
+## Navigation Sections
 
-tsMuxer is written in C++. It can be compiled for Windows, Linux and Mac. 
-
-## History
-
-This project was created by Roman Vasilenko, with the last public release 20th January 2014. It was open sourced on 23rd July 2019, to aid the future development.
-
-## Installation
-
-Please see [INSTALLATION.md](docs/INSTALLATION.md) for installation instructions.
-
-## Usage
-
-Please see [USAGE.md](docs/USAGE.md) for usage instructions.
-
-## Todo
-
-The following is a list of changes that will need to be made to the original source code and project in general:
-
-* the program doesn't support MPEG-4 ASP, even though MPEG-4 ASP is defined in the TS specification
-* no Opus audio support
-* has issues with 24-bit DTS Express
-* issues with the 3D plane lists when there are mismatches between the MPLS and M2TS
-
-## Contributing
-
-We’re really happy to accept contributions from the community, that’s the main reason why we open-sourced it! There are many ways to contribute, even if you’re not a technical person.
-
-We’re using the infamous [simplified Github workflow](http://scottchacon.com/2011/08/31/github-flow.html) to accept modifications (even internally), basically you’ll have to:
-
-* create an issue related to the problem you want to fix (good for traceability and cross-reference)
-* fork the repository
-* create a branch (optionally with the reference to the issue in the name)
-* hack hack hack
-* commit incrementally with readable and detailed commit messages
-* submit a pull-request against the master branch of this repository
-
-We’ll take care of tagging your issue with the appropriated labels and answer within a week (hopefully less!) to the problem you encounter.
-
-If you’re not familiar with open-source workflows or our set of technologies, do not hesitate to ask for help! We can mentor you or propose good first bugs (as labeled in our issues). Also welcome to add your name to Credits section of this document.
-
-All pull requests must pass code style checks which are executed with `clang-format` version 9. Therefore, it is advised to install an appropriate commit hook (for example [this one](https://github.com/barisione/clang-format-hooks)) to your local repository in order to commit properly formatted code right away.
-
-## Submitting Bugs
-
-You can report issues directly on Github, that would be a really useful contribution given that we lack some user testing on the project. Please document as much as possible the steps to reproduce your problem (even better with screenshots).
+- **Muxer:** Add/remove/clear input files via SAF, quick preset profiles (TS, M2TS, Blu-ray 1080p, Blu-ray V3 UHD, AVCHD, Demux), detect tracks, configure output format/destination and advanced Blu-ray options (auto/custom chapters, MPLS/M2TS/blank playlist offsets, disc label), start/stop muxing, monitor progress.
+- **Tracks:** Inspect detected tracks with Video/Audio/Subtitle breakdown, batch selection (All / None / Video / Audio), and per-track options.
+- **META Editor:** View, validate, copy, import/export, edit, and apply custom UTF-8 tsMuxer `.meta` files.
+- **Job History:** Track completed, failed, and cancelled muxing jobs, inspect/copy scrollable monospace job logs, open outputs, or delete individual jobs.
+- **Log:** View live native engine log output with severity filtering (All / Info+ / Warnings+ / Errors), copy, share, and export.
+- **Settings & About:** Theme and app preferences, runtime Application ID/version/ABI info, engine/license/limitation details.
 
 ## Building
 
-For full details on building tsMuxer for your platform please see the document on [COMPILING](docs/COMPILING.md).
+Requires JDK 21, Android SDK platform `android-29`, `build-tools;29.0.3`, `cmake;3.22.1`, and `ndk;25.2.9519653`.
 
-## Testing
+```bash
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleRelease
+```
 
-The very rough and incomplete testing document is available at [TESTING.md](docs/TESTING.md).
+The GitHub Actions workflow in [`.github/workflows/build.yml`](.github/workflows/build.yml) runs unit tests, builds both Debug and Release APKs, computes `SHA256SUMS.txt`, uploads build artifacts, and publishes a downloadable **GitHub Release** on `v*` tag pushes or manual `workflow_dispatch`. Release builds are signed automatically when `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, and `RELEASE_KEY_PASSWORD` repository secrets are configured; otherwise an unsigned Release APK is generated alongside the installable Debug APK.
 
-## Financing
+## Verification Status
 
-We are not currently accepting any kind of donations and we do not have a bounty program.
+### Verified in Build Environment
+- Debug & Release builds and unit tests verified via Gradle (see latest build output).
 
-### Sponsorships
+### Not Runtime-Tested (No Emulator/ADB in Build Container)
+- On-device media file inspection and real TS/M2TS/Blu-ray/AVCHD muxing.
+- Files larger than 4 GB and Unicode filenames via real Android SAF providers.
+- Foreground service cancellation and theme switching on physical devices or emulators.
 
-The project is part of the [MacStadium Open Source Program](https://www.macstadium.com/opensource) to create native Apple Silicon executables for Mac OS.
+## Attribution
 
-![MacStadiumOpenSource](https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png)
-
-## Versioning
-
-Version numbering follows the [Semantic versioning](http://semver.org/) approach.
-
-## License
-
-We’re using the Apache 2.0 license for simplicity and flexibility. You are free to use it in your own project.
-
-## Credits
-
-**Original Author**
-Roman Vasilenko (physic)
-
-**Contributors**
-* Daniel Bryant (justdan96)
-* Daniel Kozar (xavery)
-* Jean Christophe De Ryck (jcdr428)
-* Stephen Hutchinson (qyot27)
-* Koka Abakum (abakum)
-* Alexey Shidlovsky (alexls74)
-* Lonely Crane (lonecrane)
-* Markus Feist (markusfeist)
-
-<sub><sup>For sake of brevity I am including anyone who has merged a pull request!</sup></sub>
+Based on **tsMuxer** by Roman Vasilenko (`physic`) and contributors at [justdan96/tsMuxer](https://github.com/justdan96/tsMuxer), licensed under the Apache License, Version 2.0.

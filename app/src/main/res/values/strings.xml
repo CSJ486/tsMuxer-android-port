@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">tsMuxer Android</string>
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
+    <string name="nav_header_subtitle">Native tsMuxer C++ Engine (Offline)</string>
+
+    <!-- Navigation Sections -->
+    <string name="nav_muxer">Muxer</string>
+    <string name="nav_tracks">Tracks</string>
+    <string name="nav_history">Job History</string>
+    <string name="nav_logs">Engine Log</string>
+    <string name="nav_meta">META Editor</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_about">About</string>
+
+    <!-- Output Formats -->
+    <string name="format_ts">TS Mux (.ts)</string>
+    <string name="format_m2ts">M2TS Mux (.m2ts)</string>
+    <string name="format_bluray">Blu-ray Folder (BDMV)</string>
+    <string name="format_avchd">AVCHD Folder</string>
+    <string name="format_demux">Demux Tracks (Folder)</string>
+
+    <!-- Muxer Screen -->
+    <string name="section_inputs">Input Media Files</string>
+    <string name="btn_add_files">Add Files</string>
+    <string name="btn_detect_tracks">Detect Tracks</string>
+    <string name="btn_clear_inputs">Clear List</string>
+    <string name="btn_remove">Remove</string>
+    <string name="btn_move_up">Move Up</string>
+    <string name="btn_move_down">Move Down</string>
+    <string name="empty_inputs_hint">Tap "Add Files" to select TS, M2TS, MTS, MKV, MP4, MOV, MPG, VOB, EVO, or elementary streams via Android Storage Access Framework.</string>
+
+    <string name="section_output">Output Format &amp; Destination</string>
+    <string name="label_output_format">Output Format</string>
+    <string name="label_output_dest">Output Destination</string>
+    <string name="btn_choose_output">Choose Output</string>
+    <string name="no_output_selected">No output destination selected</string>
+
+    <string name="section_mux_options">Muxing Options</string>
+    <string name="label_cut_start">Cut Start (e.g. 10s, 2min, 500ms)</string>
+    <string name="label_cut_end">Cut End (e.g. 60s, 10min)</string>
+    <string name="label_split_duration">Split Duration (seconds, optional)</string>
+    <string name="label_split_size">Split Size (e.g. 4GiB, 700MB, optional)</string>
+    <string name="opt_vbr">Variable Bitrate (--vbr)</string>
+    <string name="opt_cbr">Constant Bitrate (--cbr)</string>
+    <string name="label_bitrate_kbps">Bitrate / Max Bitrate (kbps, optional)</string>
+    <string name="opt_no_pcr_video">Separate PCR PID (--no-pcr-on-video-pid)</string>
+    <string name="opt_new_audio_pes">New Audio PES 0xFD (--new-audio-pes)</string>
+    <string name="opt_no_hdmv_desc">Omit HDMV Descriptors (--no-hdmv-descriptors)</string>
+    <string name="opt_bluray_v3">UHD Blu-ray V3 (--blu-ray-v3)</string>
+    <string name="label_auto_chapters">Auto Chapters (minutes, BD/AVCHD)</string>
+    <string name="label_start_time">Start Time (hh:mm:ss.zzz or 45kHz)</string>
+    <string name="label_mpls_offset">MPLS Offset (BD/AVCHD)</string>
+    <string name="label_m2ts_offset">M2TS Offset (BD/AVCHD)</string>
+    <string name="opt_insert_blank_pl">Insert Blank Playlist (--insertBlankPL)</string>
+    <string name="label_vbv_len">VBV Buffer Length (ms, default 500)</string>
+
+    <string name="btn_start_mux">Start Muxing</string>
+    <string name="btn_stop_mux">Stop Muxing</string>
+    <string name="btn_edit_meta">META Editor</string>
+    <string name="btn_view_log">View Log</string>
+    <string name="status_idle">Idle — Ready</string>
+    <string name="status_running">Muxing in progress…</string>
+    <string name="status_inspecting">Detecting tracks…</string>
+    <string name="status_cancelling">Cancelling safely…</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="section_progress">Processing Status</string>
+    <string name="section_engine_log">Engine Log (Live)</string>
+    <string name="srt_warning_banner">Note: SRT text-to-PGS rendering requires FreeType2 (not linked in this Android build). PGS (.sup / embedded) subtitles are fully supported.</string>
+
+    <!-- Tracks Screen -->
+    <string name="empty_tracks_hint">No tracks detected yet. Add input media files on the Muxer screen and tap "Detect Tracks".</string>
+    <string name="btn_configure_track">Configure</string>
+    <string name="dialog_track_config_title">Configure Track</string>
+    <string name="label_track_lang">Language Code (3 letters, e.g. eng)</string>
+    <string name="label_track_delay">Timeshift Delay (ms, can be negative)</string>
+    <string name="label_track_fps">Override FPS (e.g. 23.976, 25, 29.97, blank = auto)</string>
+    <string name="label_track_ar">Aspect Ratio (e.g. 16:9, 4:3, blank = keep)</string>
+    <string name="label_h264_level">H.264 Level Override (e.g. 4.1, blank = keep)</string>
+    <string name="opt_insert_sei">Insert SEI &amp; VUI (insertSEI)</string>
+    <string name="opt_force_sei">Force Rebuild SEI (forceSEI)</string>
+    <string name="opt_cont_sps">Continually Insert SPS/PPS (contSPS)</string>
+    <string name="opt_del_pulldown">Remove Pulldown (delPulldown)</string>
+    <string name="opt_down_to_dts">Extract DTS Core (down-to-dts)</string>
+    <string name="opt_down_to_ac3">Extract AC3 Core from TrueHD (down-to-ac3)</string>
+    <string name="opt_secondary">Mark as Secondary Track (secondary)</string>
+    <string name="opt_default_track">Default Track in Blu-ray (default)</string>
+    <string name="label_video_width">Subtitle Video Width (px, optional)</string>
+    <string name="label_video_height">Subtitle Video Height (px, optional)</string>
+
+    <!-- META Editor -->
+    <string name="btn_generate_meta">Regenerate from Tracks</string>
+    <string name="btn_apply_meta">Use Custom META</string>
+    <string name="btn_clear_custom_meta">Reset to Auto</string>
+    <string name="btn_export_meta">Export .meta</string>
+    <string name="meta_mode_auto">Mode: Auto-generated from Tracks &amp; Options</string>
+    <string name="meta_mode_custom">Mode: Using custom edited META configuration</string>
+
+    <!-- Log Viewer -->
+    <string name="btn_clear_log">Clear Log</string>
+    <string name="btn_copy_log">Copy Log</string>
+    <string name="btn_export_log">Export Log</string>
+    <string name="log_empty">No engine log messages yet.</string>
+    <string name="log_copied">Engine log copied to clipboard.</string>
+
+    <!-- Job History -->
+    <string name="empty_history_hint">No muxing jobs yet. Start a job on the Muxer screen to track progress, duration, logs, and output.</string>
+    <string name="btn_clear_history">Clear History</string>
+    <string name="btn_open_output">Open Output</string>
+    <string name="btn_cancel_job">Cancel</string>
+
+    <!-- Settings -->
+    <string name="pref_theme_title">Application Theme</string>
+    <string name="pref_default_format_title">Default Output Format</string>
+    <string name="pref_default_lang_title">Default Track Language (ISO 639-2)</string>
+    <string name="pref_auto_detect_title">Auto-detect Tracks on File Add</string>
+    <string name="pref_auto_detect_summary">Run native stream detection automatically when adding files</string>
+    <string name="pref_auto_fps_title">Automatic FPS Detection</string>
+    <string name="pref_auto_fps_summary">Leave video FPS unset in META so tsMuxer detects frame rate from source</string>
+    <string name="pref_keep_temp_title">Keep Temporary Staging Files</string>
+    <string name="pref_keep_temp_summary">Retain temporary META and staged folder files after job finishes</string>
+    <string name="pref_show_logs_title">Show Live Engine Log on Muxer Screen</string>
+    <string name="pref_clear_temp_title">Clear Temporary Files</string>
+    <string name="pref_clear_temp_summary">Delete cached .meta and staged Blu-ray/AVCHD temp files</string>
+    <string name="pref_default_output_dir_title">Default Output Folder (SAF Tree)</string>
+    <string name="pref_engine_version_title">Native Engine Version</string>
+
+    <!-- About -->
+    <string name="about_title">tsMuxer Android v1.0.0</string>
+    <string name="about_offline_note">100% offline processing. No INTERNET permission, no analytics, no ads, and no cloud APIs.</string>
+
+    <!-- New Features: Presets & Extra Blu-ray Options -->
+    <string name="label_preset">Quick Preset Profile</string>
+    <string name="label_custom_chapters">Custom Chapters (hh:mm:ss;hh:mm:ss)</string>
+    <string name="label_blank_offset">Blank PL Offset (0–1999)</string>
+    <string name="label_iso_disk_label">ISO / Disc Volume Label (BD/AVCHD)</string>
+
+    <!-- Tracks Batch Actions -->
+    <string name="btn_select_all">All</string>
+    <string name="btn_select_none">None</string>
+    <string name="btn_select_video">Video</string>
+    <string name="btn_select_audio">Audio</string>
+
+    <!-- META Editor Extra Actions -->
+    <string name="btn_validate_meta">Validate</string>
+    <string name="btn_copy_meta">Copy</string>
+    <string name="btn_import_meta">Import .meta</string>
+    <string name="meta_copied">META configuration copied to clipboard.</string>
+
+    <!-- Log Extra Actions -->
+    <string name="label_log_filter">Filter Level</string>
+    <string name="btn_share_log">Share</string>
+    <string name="log_filter_all">All</string>
+    <string name="log_filter_info">Info+</string>
+    <string name="log_filter_warn">Warnings+</string>
+    <string name="log_filter_error">Errors</string>
+
+    <!-- History Extra Actions -->
+    <string name="btn_delete_job">Delete</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Muxing Progress</string>
+    <string name="notif_channel_desc">Shows real-time status for active tsMuxer jobs</string>
+    <string name="notif_title">tsMuxer Android</string>
+</resources>

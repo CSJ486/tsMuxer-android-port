@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Classic Material Design 1 Color Palette: Indigo 500/700 + Teal 500 -->
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#009688</color>
+    <color name="colorAccentDark">#00796B</color>
+
+    <!-- Light Surface & Text Tokens -->
+    <color name="windowBackground">#FAFAFA</color>
+    <color name="cardBackground">#FFFFFF</color>
+    <color name="drawerBackground">#FFFFFF</color>
+    <color name="dividerColor">#1F000000</color>
+    <color name="textPrimary">#DE000000</color>
+    <color name="textSecondary">#8A000000</color>
+    <color name="textOnPrimary">#FFFFFF</color>
+    <color name="textOnAccent">#FFFFFF</color>
+
+    <!-- Semantic Status Colors (Classic Material 500/700) -->
+    <color name="statusVideo">#1976D2</color>
+    <color name="statusAudio">#388E3C</color>
+    <color name="statusSubtitle">#F57C00</color>
+    <color name="statusError">#D32F2F</color>
+    <color name="statusWarning">#F57C00</color>
+    <color name="statusSuccess">#388E3C</color>
+    <color name="statusInfo">#1976D2</color>
+    <color name="logBackground">#263238</color>
+    <color name="logTextDefault">#ECEFF1</color>
+    <color name="logTextWarn">#FFD54F</color>
+    <color name="logTextError">#EF5350</color>
+    <color name="logTextInfo">#81D4FA</color>
+    <color name="drawerSelectedBg">#E8EAF6</color>
+    <color name="rippleOverlay">#1F000000</color>
+</resources>

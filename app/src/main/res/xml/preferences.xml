@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="Appearance">
+        <ListPreference
+            android:key="pref_theme"
+            android:title="@string/pref_theme_title"
+            android:entries="@array/theme_entries"
+            android:entryValues="@array/theme_values"
+            android:defaultValue="system"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_logs"
+            android:title="@string/pref_show_logs_title"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Muxing Defaults">
+        <ListPreference
+            android:key="pref_default_format"
+            android:title="@string/pref_default_format_title"
+            android:entries="@array/output_format_entries"
+            android:entryValues="@array/output_format_values"
+            android:defaultValue="TS"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:key="pref_default_lang"
+            android:title="@string/pref_default_lang_title"
+            android:entries="@array/common_lang_entries"
+            android:entryValues="@array/common_lang_values"
+            android:defaultValue="und"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_auto_detect"
+            android:title="@string/pref_auto_detect_title"
+            android:summary="@string/pref_auto_detect_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_auto_fps"
+            android:title="@string/pref_auto_fps_title"
+            android:summary="@string/pref_auto_fps_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Storage &amp; Temporary Files">
+        <Preference
+            android:key="pref_default_output_dir"
+            android:title="@string/pref_default_output_dir_title"
+            android:summary="Not set (prompt on each job)" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_keep_temp"
+            android:title="@string/pref_keep_temp_title"
+            android:summary="@string/pref_keep_temp_summary"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="pref_clear_temp"
+            android:title="@string/pref_clear_temp_title"
+            android:summary="@string/pref_clear_temp_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Native Engine">
+        <Preference
+            android:key="pref_engine_version"
+            android:title="@string/pref_engine_version_title"
+            android:summary="Loading…"
+            android:selectable="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
